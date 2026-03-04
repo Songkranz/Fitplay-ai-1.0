@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="leaderboard-page">
+    <div class="setup-container">
+        <h2>🏆 Leaderboard ประจำสัปดาห์</h2>
+        <p style="font-size: 12px; color: #888;">คะแนนจะรีเซ็ตใหม่ทุกวันจันทร์</p>
+
+        <div class="score-list">
+            {% for username, total in scores %}
+            <div class="score-item">
+                <span class="rank">{{ loop.index }}</span>
+                <span class="name">{{ username }}</span>
+                <span class="total">{{ total }} ครั้ง</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <a href="/" class="btn-ready">กลับไปหน้าหลัก</a>
+    </div>
+</body>
+
+</html>

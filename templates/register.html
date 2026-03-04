@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - FitPlay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="center-screen">
+    <div class="setup-container">
+        <div class="mascot-box">
+            <img src="{{ url_for('static', filename='images/bluekub.png') }}" class="blue-mascot">
+        </div>
+        <h2>สร้างบัญชีใหม่</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="ชื่อผู้ใช้" required>
+            <input type="password" name="password" placeholder="รหัสผ่าน" required>
+            <input type="password" name="confirm_password" placeholder="ยืนยันรหัสผ่าน" required>
+            <button type="submit" class="btn-ready">สมัครสมาชิก</button>
+        </form>
+        <p style="font-size:14px;">มีบัญชีอยู่แล้ว? <a href="/login" style="color:#3498db;">เข้าสู่ระบบ</a></p>
+        {% with msgs = get_flashed_messages() %}{% if msgs %}<p style="color:#e74c3c;">{{ msgs[0] }}</p>{% endif %}{% endwith %}
+    </div>
+</body>
+</html>

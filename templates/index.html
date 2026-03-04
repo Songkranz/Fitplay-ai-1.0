@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitPlay AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils"></script>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+</head>
+
+<body>
+
+    <div id="setup" class="center-screen">
+        <div class="setup-container">
+
+            <div class="mascot-box">
+                <div class="speech-bubble" id="setup-blue-message">
+                    สวัสดีครับคุณ <strong>{{ username }}</strong> <br>
+                    ยืนในที่สว่างๆ บลูจะได้ตรวจจับแม่นๆ นะ! 💡
+                </div>
+                <img src="{{ url_for('static', filename='images/bluekub.png') }}" class="blue-mascot">
+            </div>
+            <input type="text" id="room_id" placeholder="ใส่เลขห้องเพื่อเล่นกับเพื่อน">
+            
+            <button onclick="startApp()" class="btn-room-index">สร้างห้องส่วนตัว</button>
+            
+            <div style="margin: 10px 0; color: #666; font-size: 14px;">— หรือ —</div>
+
+            <select id="exercise_type" onchange="updateBlue()">
+                <option value="pushup">วิดพื้น (Push-Up)</option>
+                <option value="squat">ลุกนั่ง (Squat)</option>
+                <option value="jumping_jack">กระโดดตบ (Jumping Jack)</option>
+            </select>
+
+            <button onclick="joinGlobal()" class="btn-global">
+                🌎 เข้าห้องสาธารณะ (Global)
+            </button>
+
+
+            <a href="/logout" style="color:#666; font-size:12px; text-decoration:none;">Logout</a>
+        </div>
+    </div>
+
+    <div id="main-app" class="main-grid" style="display:none;">
+        <div class="video-box">
+            <div id="countdown-overlay"></div>
+            <video id="input_video" style="display:none;"></video>
+            <canvas id="output_canvas"></canvas>
+        </div>
+        <div class="side-panel">
+            <div id="game_timer">เวลา: 60s</div>
+            <div style="font-size:20px;">คะแนน: <span id="my_counter">0</span></div>
+            <hr border="0.1" style="opacity:0.2; margin:15px 0;">
+            <h3>🏆 สมาชิกในห้อง</h3>
+            <div id="player_list"></div>
+            <button id="ready_btn" onclick="sendReady()" class="btn-ready" style="margin-top:20px;">READY</button>
+            <button onclick="leaveRoom()" class="btn-leave"
+                style="background: #e74c3c; color: white; padding: 12px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold;">
+                LEAVE ROOM (ออกจากห้อง)
+            </button>
+        </div>
+    </div>
+
+    <div id="result-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <h2>🏁 หมดเวลา! 🏁</h2>
+            <div id="final_list" style="margin:20px 0;"></div>
+            <button onclick="location.reload()" class="btn-ready">กลับหน้าหลัก</button>
+        </div>
+    </div>
+
+    <script>
+        // ฝากชื่อจาก Flask มาไว้ในตัวแปร JS
+        const currentUsername = "{{ username }}";
+    </script>
+
+    <button onclick="window.location.href='/leaderboard'" class="btn-leaderboard"
+        style="background: #f1c40f; color: #2c3e50;">
+        🏆 ดูอันดับผู้เล่นประจำสัปดาห์
+    </button>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
